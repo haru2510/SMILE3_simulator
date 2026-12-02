@@ -9,20 +9,12 @@ SMILE-3 の ETCC（電子飛跡検出型コンプトンカメラ）を Geant4 �
 
 > 状況は 2026-08-27 時点の検証結果と、2026-09-25 の設計書をもとに書いている。
 
-<table>
-<tr>
-<td width="33%"><img src="docs/images/vessel_overview.png" alt="与圧容器の全体"></td>
-<td width="33%"><img src="docs/images/full_assembly.png" alt="SMILE3_for_G4 の全体組立"></td>
-<td width="33%"><img src="plots/step_drift_cage_flex.png" alt="ドリフトケージ"></td>
-</tr>
-<tr>
-<td>与圧容器の全体（赤線がビーム軸）</td>
-<td>容器内の検出器の全体組立（<code>SMILE3_for_G4</code>）</td>
-<td>ドリフトケージ（4 面のサイドパネル + 抵抗分割のフレキ基板）</td>
-</tr>
-</table>
+| 与圧容器込みの全体 | 容器の殻を外した中身 | ドリフトケージ単体 |
+| --- | --- | --- |
+| ![与圧容器の全体](docs/images/vessel_overview.png) | ![容器内の全体組立](docs/images/full_assembly.png) | ![ドリフトケージ](plots/step_drift_cage_flex.png) |
+| test8、正面から | test8、斜め上から。`upper_3atm` / `bottom_3atm` / `bottom_1atm` を除いた | 4 面のサイドパネル + 抵抗分割のフレキ基板。`drift_cage_flex_v2`（2026-08-25） |
 
-いずれも実機の CAD（STEP）を GDML に変換したものを `src/view_step.py` / `view_gdml.py` で表示した画像。
+実機の CAD（STEP）を pyg4ometry で変換して表示した画像。左と中央は、今シミュレーションで使っている `SMILE3_for_G4_v4import_test8.step` から撮ったもの（左は `src/view_step.py --screenshot`、中央は殻を除いて視点を変えた `docs/images/render_interior.py`）。右はドリフトケージを最初に取り込んだときの版。
 
 ---
 
