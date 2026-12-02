@@ -1,0 +1,20 @@
+# Build outputs
+build/
+tools/*/build/
+
+# Large CAD / geometry files (keep originals outside git)
+*.step
+*.gdml
+
+# Simulation outputs and logs
+*.root
+*.log
+
+# Compiled test executables placed in data/
+data/find_pos
+data/gdml_test
+data/geom_navtest
+data/point_locate
+data/sphere_navtest
+data/track_probe
+data/xsec_check

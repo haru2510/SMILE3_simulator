@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
+project(gascalc)
+find_package(Garfield REQUIRED)
+add_executable(gascalc gascalc.C)
+target_link_libraries(gascalc Garfield::Garfield)

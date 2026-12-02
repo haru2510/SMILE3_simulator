@@ -1,0 +1,13 @@
+==================== geom_test result ====================
+GDML file          : drift_cage_flex_v5.gdml
+resolution          : 1000 points/volume
+
+[overlaps]
+  volumes checked   : 547
+  volumes w/overlap : 0 / 547  (0.000%)
+
+[degenerate facet warnings during solid construction]
+  total warnings    : 514
+    GeomSolids1001      257
+    GeomSolids1002      257
+============================================================

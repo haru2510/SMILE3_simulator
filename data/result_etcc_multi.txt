@@ -1,0 +1,11 @@
+==================== geom_test result ====================
+GDML file          : etcc_multi.gdml
+resolution          : 1000 points/volume
+
+[overlaps]
+  volumes checked   : 7
+  volumes w/overlap : 0 / 7  (0.000%)
+
+[degenerate facet warnings during solid construction]
+  total warnings    : 0
+============================================================

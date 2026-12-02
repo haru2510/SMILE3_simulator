@@ -1,0 +1,908 @@
+Event 0: no TPC signal, not triggered
+Event 1: no TPC signal, not triggered
+Event 2: no TPC signal, not triggered
+Event 3: no TPC signal, not triggered
+Event 4: no TPC signal, not triggered
+Event 5: no TPC signal, not triggered
+Event 6: no TPC signal, not triggered
+Event 7: no TPC signal, not triggered
+Event 8: no TPC signal, not triggered
+Event 9: no TPC signal, not triggered
+Event 10: no TPC signal, not triggered
+Event 11: no TPC signal, not triggered
+Event 12: no TPC signal, not triggered
+Event 13: no TPC signal, not triggered
+Event 14: no TPC signal, not triggered
+Event 15: no TPC signal, not triggered
+Event 16: no TPC signal, not triggered
+Event 17: no TPC signal, not triggered
+Event 18: no TPC signal, not triggered
+Event 19: no TPC signal, not triggered
+Event 20: no TPC signal, not triggered
+Event 21: no TPC signal, not triggered
+Event 22: no TPC signal, not triggered
+Event 23: no TPC signal, not triggered
+Event 24: no TPC signal, not triggered
+[TPC hit] pos=(-21.8627,24.6305,-40.0817) edep=4.53609 keV
+[TPC hit] pos=(-40.4395,100,-46.8956) edep=11.7341 keV
+[TPC hit] pos=(-21.8846,24.6276,-40.0627) edep=1.64449 keV
+Event 25: TPC triggered!
+Event 26: no TPC signal, not triggered
+Event 27: no TPC signal, not triggered
+Event 28: no TPC signal, not triggered
+Event 29: no TPC signal, not triggered
+Event 30: no TPC signal, not triggered
+Event 31: no TPC signal, not triggered
+Event 32: no TPC signal, not triggered
+Event 33: no TPC signal, not triggered
+Event 34: no TPC signal, not triggered
+Event 35: no TPC signal, not triggered
+Event 36: no TPC signal, not triggered
+Event 37: no TPC signal, not triggered
+Event 38: no TPC signal, not triggered
+Event 39: no TPC signal, not triggered
+Event 40: no TPC signal, not triggered
+Event 41: no TPC signal, not triggered
+Event 42: no TPC signal, not triggered
+Event 43: no TPC signal, not triggered
+Event 44: no TPC signal, not triggered
+Event 45: no TPC signal, not triggered
+Event 46: no TPC signal, not triggered
+Event 47: no TPC signal, not triggered
+Event 48: no TPC signal, not triggered
+Event 49: no TPC signal, not triggered
+Event 50: no TPC signal, not triggered
+Event 51: no TPC signal, not triggered
+Event 52: no TPC signal, not triggered
+Event 53: no TPC signal, not triggered
+Event 54: no TPC signal, not triggered
+Event 55: no TPC signal, not triggered
+Event 56: no TPC signal, not triggered
+Event 57: no TPC signal, not triggered
+Event 58: no TPC signal, not triggered
+Event 59: no TPC signal, not triggered
+[TPC hit] pos=(-3.92111,59.3637,-50) edep=15.5301 keV
+Event 60: TPC triggered!
+Event 61: no TPC signal, not triggered
+Event 62: no TPC signal, not triggered
+Event 63: no TPC signal, not triggered
+Event 64: no TPC signal, not triggered
+Event 65: no TPC signal, not triggered
+Event 66: no TPC signal, not triggered
+Event 67: no TPC signal, not triggered
+[TPC hit] pos=(-6.13802,0.14262,35.3159) edep=5.96209 keV
+[TPC hit] pos=(-6.04257,0.228873,40.7083) edep=0.46661 keV
+[TPC hit] pos=(-6.21403,0.314693,50) edep=1.39025 keV
+[TPC hit] pos=(2.90072,4.54952,35.6198) edep=6.13129 keV
+[TPC hit] pos=(12.0187,-8.88178e-16,25.0149) edep=2.3356 keV
+[TPC hit] pos=(-6.02099,0.221312,40.7093) edep=1.3945 keV
+[TPC hit] pos=(-6.2123,0.143056,35.3381) edep=0.0198667 keV
+[TPC hit] pos=(-6.28491,0.141251,35.3626) edep=0.264254 keV
+[TPC hit] pos=(-6.35402,0.151729,35.3521) edep=0.353553 keV
+[TPC hit] pos=(-6.44195,0.196101,35.3537) edep=0.0835451 keV
+[TPC hit] pos=(-6.52188,0.223735,35.4131) edep=0.381355 keV
+[TPC hit] pos=(-6.56696,0.336503,35.4321) edep=0.903562 keV
+[TPC hit] pos=(-6.7115,0.433695,35.4277) edep=0.646577 keV
+[TPC hit] pos=(-6.73379,0.361263,35.369) edep=3.51139 keV
+Event 68: TPC triggered!
+[TPC hit] pos=(-36.5539,20.7005,-50) edep=6.03311 keV
+Event 69: TPC triggered!
+Event 70: no TPC signal, not triggered
+Event 71: no TPC signal, not triggered
+Event 72: no TPC signal, not triggered
+Event 73: no TPC signal, not triggered
+Event 74: no TPC signal, not triggered
+Event 75: no TPC signal, not triggered
+Event 76: no TPC signal, not triggered
+[TPC hit] pos=(37.4927,4.20045,-37.7277) edep=5.73322 keV
+[TPC hit] pos=(48.9494,8.96755,-7.55099) edep=8.36978 keV
+[TPC hit] pos=(50,1.52633,-7.69998) edep=1.9737 keV
+[TPC hit] pos=(48.9508,8.9671,-7.53177) edep=1.24485 keV
+[TPC hit] pos=(37.4912,4.22177,-37.7313) edep=1.34473 keV
+Event 77: TPC triggered!
+Event 78: no TPC signal, not triggered
+Event 79: no TPC signal, not triggered
+Event 80: no TPC signal, not triggered
+Event 81: no TPC signal, not triggered
+Event 82: no TPC signal, not triggered
+Event 83: no TPC signal, not triggered
+Event 84: no TPC signal, not triggered
+Event 85: no TPC signal, not triggered
+Event 86: no TPC signal, not triggered
+Event 87: no TPC signal, not triggered
+Event 88: no TPC signal, not triggered
+Event 89: no TPC signal, not triggered
+Event 90: no TPC signal, not triggered
+[TPC hit] pos=(-26.5418,5.20073,-37.1875) edep=0.833876 keV
+[TPC hit] pos=(-38.9741,24.898,-37.7343) edep=5.41854 keV
+[TPC hit] pos=(-48.1946,71.0123,-21.1353) edep=8.8938 keV
+[TPC hit] pos=(-50,72.3686,-19.4118) edep=0.224412 keV
+[TPC hit] pos=(-48.1678,71.0086,-21.1029) edep=2.10769 keV
+[TPC hit] pos=(-39.9301,25.1707,-38.6685) edep=3.7605 keV
+[TPC hit] pos=(-40.3063,25.9975,-38.9163) edep=3.30233 keV
+[TPC hit] pos=(-40.6237,25.6644,-38.5383) edep=5.99847 keV
+[TPC hit] pos=(-40.4997,25.6312,-38.583) edep=4.34705 keV
+[TPC hit] pos=(-26.5858,5.15087,-37.2567) edep=2.41066 keV
+[TPC hit] pos=(-26.5785,5.16459,-37.2525) edep=1.10361 keV
+Event 91: TPC triggered!
+Event 92: no TPC signal, not triggered
+Event 93: no TPC signal, not triggered
+Event 94: no TPC signal, not triggered
+Event 95: no TPC signal, not triggered
+Event 96: no TPC signal, not triggered
+Event 97: no TPC signal, not triggered
+Event 98: no TPC signal, not triggered
+[TPC hit] pos=(40.7005,32.2449,44.9964) edep=5.58115 keV
+[TPC hit] pos=(47.0291,40.4967,41.5784) edep=3.19422 keV
+[TPC hit] pos=(50,44.548,39.9327) edep=0.481005 keV
+[TPC hit] pos=(46.8912,42.044,42.6671) edep=1.71228 keV
+[TPC hit] pos=(47.2589,42.4679,43.4832) edep=1.24088 keV
+[TPC hit] pos=(47.1858,43.3918,44.4966) edep=2.61067 keV
+[TPC hit] pos=(47.021,44.212,43.4971) edep=3.83898 keV
+[TPC hit] pos=(46.797,44.3908,43.0495) edep=5.70984 keV
+[TPC hit] pos=(46.7985,44.4753,42.9682) edep=3.97489 keV
+[TPC hit] pos=(47.2874,42.4445,43.4789) edep=1.93853 keV
+[TPC hit] pos=(40.7051,32.236,44.9846) edep=1.07612 keV
+Event 99: TPC triggered!
+Event 100: no TPC signal, not triggered
+Event 101: no TPC signal, not triggered
+Event 102: no TPC signal, not triggered
+Event 103: no TPC signal, not triggered
+Event 104: no TPC signal, not triggered
+Event 105: no TPC signal, not triggered
+Event 106: no TPC signal, not triggered
+Event 107: no TPC signal, not triggered
+[TPC hit] pos=(37.2011,0.542653,50) edep=0.901886 keV
+Event 108: TPC triggered!
+Event 109: no TPC signal, not triggered
+Event 110: no TPC signal, not triggered
+Event 111: no TPC signal, not triggered
+Event 112: no TPC signal, not triggered
+Event 113: no TPC signal, not triggered
+Event 114: no TPC signal, not triggered
+Event 115: no TPC signal, not triggered
+Event 116: no TPC signal, not triggered
+Event 117: no TPC signal, not triggered
+Event 118: no TPC signal, not triggered
+Event 119: no TPC signal, not triggered
+Event 120: no TPC signal, not triggered
+Event 121: no TPC signal, not triggered
+Event 122: no TPC signal, not triggered
+Event 123: no TPC signal, not triggered
+Event 124: no TPC signal, not triggered
+[TPC hit] pos=(-16.618,7.33139,49.9705) edep=7.25611 keV
+[TPC hit] pos=(-30.1486,6.78518,16.045) edep=7.59125 keV
+[TPC hit] pos=(-37.1932,2.54145,9.71818) edep=9.30517 keV
+[TPC hit] pos=(-40.4215,1.74233,5.00693) edep=5.44228 keV
+[TPC hit] pos=(-44.6086,0.318906,1.65386) edep=5.67325 keV
+[TPC hit] pos=(-48.0022,0.385036,-0.208885) edep=3.86911 keV
+[TPC hit] pos=(-49.0141,5.55112e-17,-0.0612568) edep=1.74351 keV
+[TPC hit] pos=(-40.421,1.758,5.01106) edep=1.11002 keV
+Event 125: TPC triggered!
+Event 126: no TPC signal, not triggered
+Event 127: no TPC signal, not triggered
+Event 128: no TPC signal, not triggered
+Event 129: no TPC signal, not triggered
+Event 130: no TPC signal, not triggered
+Event 131: no TPC signal, not triggered
+Event 132: no TPC signal, not triggered
+Event 133: no TPC signal, not triggered
+Event 134: no TPC signal, not triggered
+Event 135: no TPC signal, not triggered
+Event 136: no TPC signal, not triggered
+Event 137: no TPC signal, not triggered
+Event 138: no TPC signal, not triggered
+[TPC hit] pos=(50,3.9742,-19.352) edep=1.70901 keV
+Event 139: TPC triggered!
+Event 140: no TPC signal, not triggered
+[TPC hit] pos=(-48.4812,100,-2.96904) edep=27.6663 keV
+Event 141: TPC triggered!
+Event 142: no TPC signal, not triggered
+Event 143: no TPC signal, not triggered
+Event 144: no TPC signal, not triggered
+Event 145: no TPC signal, not triggered
+Event 146: no TPC signal, not triggered
+Event 147: no TPC signal, not triggered
+Event 148: no TPC signal, not triggered
+Event 149: no TPC signal, not triggered
+Event 150: no TPC signal, not triggered
+Event 151: no TPC signal, not triggered
+Event 152: no TPC signal, not triggered
+Event 153: no TPC signal, not triggered
+Event 154: no TPC signal, not triggered
+Event 155: no TPC signal, not triggered
+Event 156: no TPC signal, not triggered
+Event 157: no TPC signal, not triggered
+Event 158: no TPC signal, not triggered
+Event 159: no TPC signal, not triggered
+Event 160: no TPC signal, not triggered
+Event 161: no TPC signal, not triggered
+Event 162: no TPC signal, not triggered
+Event 163: no TPC signal, not triggered
+Event 164: no TPC signal, not triggered
+Event 165: no TPC signal, not triggered
+Event 166: no TPC signal, not triggered
+Event 167: no TPC signal, not triggered
+[TPC hit] pos=(-13.0144,51.0317,32.0761) edep=15.0763 keV
+[TPC hit] pos=(-11.5181,64.7801,39.3681) edep=2.36397 keV
+[TPC hit] pos=(-10.5167,78.7285,44.8861) edep=2.39051 keV
+[TPC hit] pos=(-8.55734,88.0446,49.149) edep=1.72219 keV
+[TPC hit] pos=(-8.19225,89.1583,50) edep=0.0477464 keV
+[TPC hit] pos=(-8.55241,88.0556,49.1332) edep=1.27215 keV
+[TPC hit] pos=(-10.5395,78.6968,45.0095) edep=4.21959 keV
+[TPC hit] pos=(-11.523,64.7754,39.3836) edep=1.14364 keV
+[TPC hit] pos=(-13.2069,51.132,31.9563) edep=6.20261 keV
+[TPC hit] pos=(-1.48871,0.213036,-31.7376) edep=0.0708314 keV
+[TPC hit] pos=(-0.426503,3.38778,-26.9865) edep=1.8285 keV
+[TPC hit] pos=(-16.8523,30.1541,35.1454) edep=22.687 keV
+[TPC hit] pos=(-23.1744,33.7469,50) edep=4.69879 keV
+[TPC hit] pos=(-38.1383,0.978083,38.1444) edep=9.31368 keV
+[TPC hit] pos=(-40.1317,1.11022e-16,40.5592) edep=2.1698 keV
+[TPC hit] pos=(-37.8166,0.772935,37.8225) edep=2.42568 keV
+[TPC hit] pos=(-37.6867,0.864485,37.7259) edep=5.23141 keV
+[TPC hit] pos=(-0.412334,3.37745,-26.9794) edep=1.22918 keV
+[TPC hit] pos=(-1.49272,0.194248,-31.7233) edep=1.43671 keV
+Event 168: TPC triggered!
+Event 169: no TPC signal, not triggered
+Event 170: no TPC signal, not triggered
+Event 171: no TPC signal, not triggered
+Event 172: no TPC signal, not triggered
+Event 173: no TPC signal, not triggered
+Event 174: no TPC signal, not triggered
+Event 175: no TPC signal, not triggered
+Event 176: no TPC signal, not triggered
+Event 177: no TPC signal, not triggered
+Event 178: no TPC signal, not triggered
+Event 179: no TPC signal, not triggered
+Event 180: no TPC signal, not triggered
+Event 181: no TPC signal, not triggered
+Event 182: no TPC signal, not triggered
+Event 183: no TPC signal, not triggered
+Event 184: no TPC signal, not triggered
+[TPC hit] pos=(-30.6604,4.06145,-43.8963) edep=2.57388 keV
+[TPC hit] pos=(-37.7922,7.37261,-37.9431) edep=2.73732 keV
+[TPC hit] pos=(-50,7.56539,-31.5034) edep=3.27487 keV
+[TPC hit] pos=(-45.8942,41.1818,34.9125) edep=3.59956 keV
+[TPC hit] pos=(-42.7714,47.7079,45.0555) edep=9.06245 keV
+[TPC hit] pos=(-43.1736,47.7849,45.0151) edep=0.441141 keV
+[TPC hit] pos=(-44.521,47.9032,44.791) edep=0.579228 keV
+[TPC hit] pos=(-50,49.1621,42.7223) edep=4.68395 keV
+[TPC hit] pos=(-44.5458,47.9119,44.8593) edep=2.96452 keV
+[TPC hit] pos=(-42.7604,47.7425,45.0396) edep=2.02251 keV
+[TPC hit] pos=(-45.899,41.1686,34.9178) edep=1.05621 keV
+[TPC hit] pos=(-37.7945,7.41549,-37.9474) edep=2.13611 keV
+[TPC hit] pos=(-30.6313,4.08219,-43.8777) edep=2.044 keV
+Event 185: TPC triggered!
+Event 186: no TPC signal, not triggered
+Event 187: no TPC signal, not triggered
+Event 188: no TPC signal, not triggered
+Event 189: no TPC signal, not triggered
+[TPC hit] pos=(-31.2663,9.45091,-16.5689) edep=2.68386 keV
+[TPC hit] pos=(-45.388,31.0579,-5.8412) edep=11.0708 keV
+[TPC hit] pos=(-50,41.0648,-0.933172) edep=3.59524 keV
+[TPC hit] pos=(-31.2751,9.4403,-16.5628) edep=1.05749 keV
+Event 190: TPC triggered!
+Event 191: no TPC signal, not triggered
+Event 192: no TPC signal, not triggered
+Event 193: no TPC signal, not triggered
+[TPC hit] pos=(22.7945,3.70128,25.4772) edep=3.65394 keV
+[TPC hit] pos=(50,22.6538,37.9371) edep=4.28836 keV
+[TPC hit] pos=(22.7798,3.70481,25.5059) edep=1.76653 keV
+Event 194: TPC triggered!
+Event 195: no TPC signal, not triggered
+Event 196: no TPC signal, not triggered
+Event 197: no TPC signal, not triggered
+Event 198: no TPC signal, not triggered
+Event 199: no TPC signal, not triggered
+Event 200: no TPC signal, not triggered
+Event 201: no TPC signal, not triggered
+Event 202: no TPC signal, not triggered
+Event 203: no TPC signal, not triggered
+Event 204: no TPC signal, not triggered
+Event 205: no TPC signal, not triggered
+Event 206: no TPC signal, not triggered
+[TPC hit] pos=(38.91,3.53568,47.721) edep=0.210912 keV
+[TPC hit] pos=(37.7392,8.42886,50) edep=0.750373 keV
+[TPC hit] pos=(15.9043,39.776,49.4018) edep=0.367407 keV
+[TPC hit] pos=(-17.9881,0,12.518) edep=14.0053 keV
+[TPC hit] pos=(15.9465,39.7659,49.372) edep=2.41846 keV
+[TPC hit] pos=(38.8993,3.52853,47.7316) edep=1.12799 keV
+Event 207: TPC triggered!
+Event 208: no TPC signal, not triggered
+Event 209: no TPC signal, not triggered
+Event 210: no TPC signal, not triggered
+Event 211: no TPC signal, not triggered
+Event 212: no TPC signal, not triggered
+Event 213: no TPC signal, not triggered
+Event 214: no TPC signal, not triggered
+[TPC hit] pos=(6.33346,5.55112e-17,-39.4544) edep=2.42747 keV
+[TPC hit] pos=(6.98888,0.000907469,-33.1559) edep=1.02243 keV
+[TPC hit] pos=(7.66156,0.474824,-19.467) edep=2.87914 keV
+[TPC hit] pos=(8.87124,9.91738,10.4428) edep=4.19314 keV
+[TPC hit] pos=(14.3322,25.4726,50) edep=5.95065 keV
+[TPC hit] pos=(8.88248,9.93134,10.4363) edep=1.23678 keV
+[TPC hit] pos=(7.43214,0.432991,-19.5115) edep=0.13444 keV
+[TPC hit] pos=(7.19827,0.419993,-19.4344) edep=1.71748 keV
+[TPC hit] pos=(7.07937,0.411008,-19.3586) edep=4.44685 keV
+[TPC hit] pos=(6.9904,0,-33.156) edep=0.00982095 keV
+Event 215: TPC triggered!
+Event 216: no TPC signal, not triggered
+Event 217: no TPC signal, not triggered
+Event 218: no TPC signal, not triggered
+Event 219: no TPC signal, not triggered
+Event 220: no TPC signal, not triggered
+Event 221: no TPC signal, not triggered
+Event 222: no TPC signal, not triggered
+Event 223: no TPC signal, not triggered
+Event 224: no TPC signal, not triggered
+Event 225: no TPC signal, not triggered
+Event 226: no TPC signal, not triggered
+Event 227: no TPC signal, not triggered
+Event 228: no TPC signal, not triggered
+Event 229: no TPC signal, not triggered
+[TPC hit] pos=(17.7515,0.0963006,-37.285) edep=0.324334 keV
+[TPC hit] pos=(17.8249,0.193635,-37.3199) edep=0.709119 keV
+[TPC hit] pos=(17.9097,0.289782,-37.2835) edep=0.109592 keV
+[TPC hit] pos=(18.0115,0.384081,-37.2227) edep=0.473512 keV
+[TPC hit] pos=(18.2315,0.415488,-37.1375) edep=0.541795 keV
+[TPC hit] pos=(18.4118,0.512043,-37.0336) edep=0.303841 keV
+[TPC hit] pos=(18.6459,0.697073,-36.9925) edep=1.08043 keV
+[TPC hit] pos=(18.816,0.867396,-36.6745) edep=0.871657 keV
+[TPC hit] pos=(18.912,0.946514,-36.6391) edep=0.908056 keV
+[TPC hit] pos=(18.8727,1.05592,-36.6153) edep=4.00476 keV
+[TPC hit] pos=(18.9749,0.970386,-36.6438) edep=2.81775 keV
+Event 230: TPC triggered!
+Event 231: no TPC signal, not triggered
+Event 232: no TPC signal, not triggered
+Event 233: no TPC signal, not triggered
+Event 234: no TPC signal, not triggered
+Event 235: no TPC signal, not triggered
+Event 236: no TPC signal, not triggered
+Event 237: no TPC signal, not triggered
+Event 238: no TPC signal, not triggered
+Event 239: no TPC signal, not triggered
+Event 240: no TPC signal, not triggered
+Event 241: no TPC signal, not triggered
+Event 242: no TPC signal, not triggered
+Event 243: no TPC signal, not triggered
+Event 244: no TPC signal, not triggered
+Event 245: no TPC signal, not triggered
+Event 246: no TPC signal, not triggered
+Event 247: no TPC signal, not triggered
+Event 248: no TPC signal, not triggered
+Event 249: no TPC signal, not triggered
+Event 250: no TPC signal, not triggered
+Event 251: no TPC signal, not triggered
+Event 252: no TPC signal, not triggered
+Event 253: no TPC signal, not triggered
+Event 254: no TPC signal, not triggered
+Event 255: no TPC signal, not triggered
+Event 256: no TPC signal, not triggered
+Event 257: no TPC signal, not triggered
+Event 258: no TPC signal, not triggered
+Event 259: no TPC signal, not triggered
+Event 260: no TPC signal, not triggered
+Event 261: no TPC signal, not triggered
+Event 262: no TPC signal, not triggered
+Event 263: no TPC signal, not triggered
+Event 264: no TPC signal, not triggered
+Event 265: no TPC signal, not triggered
+Event 266: no TPC signal, not triggered
+Event 267: no TPC signal, not triggered
+Event 268: no TPC signal, not triggered
+Event 269: no TPC signal, not triggered
+Event 270: no TPC signal, not triggered
+Event 271: no TPC signal, not triggered
+Event 272: no TPC signal, not triggered
+Event 273: no TPC signal, not triggered
+Event 274: no TPC signal, not triggered
+Event 275: no TPC signal, not triggered
+Event 276: no TPC signal, not triggered
+Event 277: no TPC signal, not triggered
+Event 278: no TPC signal, not triggered
+Event 279: no TPC signal, not triggered
+Event 280: no TPC signal, not triggered
+[TPC hit] pos=(41.351,64.2019,49.8787) edep=0.267572 keV
+[TPC hit] pos=(41.0218,63.9692,49.6925) edep=0.950629 keV
+[TPC hit] pos=(40.9434,64.0334,49.693) edep=0.0280853 keV
+[TPC hit] pos=(40.6403,64.2606,49.6802) edep=1.22842 keV
+[TPC hit] pos=(40.3581,64.3797,49.9045) edep=1.1668 keV
+[TPC hit] pos=(40.128,64.4445,50) edep=0.773004 keV
+[TPC hit] pos=(40.9474,64.0451,49.6755) edep=1.33556 keV
+Event 281: TPC triggered!
+Event 282: no TPC signal, not triggered
+Event 283: no TPC signal, not triggered
+Event 284: no TPC signal, not triggered
+Event 285: no TPC signal, not triggered
+Event 286: no TPC signal, not triggered
+Event 287: no TPC signal, not triggered
+Event 288: no TPC signal, not triggered
+[TPC hit] pos=(-1.92266,2.19871,-21.6487) edep=0.546139 keV
+[TPC hit] pos=(-2.30722,3.50524,-20.5556) edep=0.224567 keV
+[TPC hit] pos=(-6.53465,20.4882,3.21669) edep=4.60555 keV
+[TPC hit] pos=(-4.92131,29.0146,22.3977) edep=3.83527 keV
+[TPC hit] pos=(-4.48539,29.3024,24.2489) edep=0.554309 keV
+[TPC hit] pos=(-3.86021,29.9024,27.4314) edep=0.905439 keV
+[TPC hit] pos=(-2.29863,32.1462,33.4314) edep=0.673665 keV
+[TPC hit] pos=(-1.65166,33.9609,38.2242) edep=0.511813 keV
+[TPC hit] pos=(-0.059221,40.3038,50) edep=2.28706 keV
+[TPC hit] pos=(36.5193,29.8612,39.8993) edep=4.96555 keV
+[TPC hit] pos=(42.6924,29.9,34.193) edep=1.32529 keV
+[TPC hit] pos=(50,29.592,28.4658) edep=1.70229 keV
+[TPC hit] pos=(42.6676,29.9348,34.1576) edep=2.49847 keV
+[TPC hit] pos=(36.4965,29.9594,39.8526) edep=3.8466 keV
+[TPC hit] pos=(-1.67318,33.9441,38.2369) edep=1.68017 keV
+[TPC hit] pos=(-2.28258,32.14,33.4303) edep=1.15675 keV
+[TPC hit] pos=(-3.87628,29.8958,27.4381) edep=1.21758 keV
+[TPC hit] pos=(-4.17404,29.2285,24.2379) edep=7.21562 keV
+[TPC hit] pos=(-4.90879,28.9912,22.4003) edep=1.54687 keV
+[TPC hit] pos=(-6.78098,20.7376,3.07634) edep=5.21021 keV
+[TPC hit] pos=(-6.74728,20.7213,3.02406) edep=2.73558 keV
+[TPC hit] pos=(-2.25317,3.62265,-20.6437) edep=4.72351 keV
+[TPC hit] pos=(-1.90538,2.20916,-21.653) edep=1.30289 keV
+Event 289: TPC triggered!
+Event 290: no TPC signal, not triggered
+Event 291: no TPC signal, not triggered
+Event 292: no TPC signal, not triggered
+[TPC hit] pos=(22.0404,2.01245,-12.075) edep=4.56411 keV
+[TPC hit] pos=(23.1126,2.84511,-8.60486) edep=0.361716 keV
+[TPC hit] pos=(46.5438,6.3367,50) edep=10.0805 keV
+[TPC hit] pos=(21.5539,7.65949,-10.3497) edep=4.93343 keV
+[TPC hit] pos=(19.8506,12.3927,-8.89437) edep=6.06697 keV
+[TPC hit] pos=(15.2001,10.5212,-10.49) edep=5.83597 keV
+[TPC hit] pos=(12.5775,7.3687,-10.0286) edep=6.44509 keV
+[TPC hit] pos=(13.7145,9.54971,-8.23154) edep=3.87538 keV
+[TPC hit] pos=(14.1872,10.836,-7.78446) edep=3.26365 keV
+[TPC hit] pos=(13.4508,11.3339,-7.16629) edep=4.14665 keV
+[TPC hit] pos=(13.9743,10.9744,-7.09727) edep=4.42208 keV
+[TPC hit] pos=(14.0049,11.2225,-7.16329) edep=3.59812 keV
+[TPC hit] pos=(14.0183,11.1933,-7.10646) edep=2.76128 keV
+[TPC hit] pos=(14.2003,10.8535,-7.78275) edep=1.35832 keV
+[TPC hit] pos=(19.8543,12.403,-8.87692) edep=1.30227 keV
+[TPC hit] pos=(22.1075,2.02954,-12.0948) edep=2.93507 keV
+Event 293: TPC triggered!
+Event 294: no TPC signal, not triggered
+Event 295: no TPC signal, not triggered
+Event 296: no TPC signal, not triggered
+Event 297: no TPC signal, not triggered
+Event 298: no TPC signal, not triggered
+Event 299: no TPC signal, not triggered
+Event 300: no TPC signal, not triggered
+Event 301: no TPC signal, not triggered
+Event 302: no TPC signal, not triggered
+Event 303: no TPC signal, not triggered
+Event 304: no TPC signal, not triggered
+Event 305: no TPC signal, not triggered
+Event 306: no TPC signal, not triggered
+Event 307: no TPC signal, not triggered
+Event 308: no TPC signal, not triggered
+Event 309: no TPC signal, not triggered
+Event 310: no TPC signal, not triggered
+Event 311: no TPC signal, not triggered
+Event 312: no TPC signal, not triggered
+Event 313: no TPC signal, not triggered
+Event 314: no TPC signal, not triggered
+Event 315: no TPC signal, not triggered
+Event 316: no TPC signal, not triggered
+Event 317: no TPC signal, not triggered
+Event 318: no TPC signal, not triggered
+Event 319: no TPC signal, not triggered
+Event 320: no TPC signal, not triggered
+Event 321: no TPC signal, not triggered
+Event 322: no TPC signal, not triggered
+Event 323: no TPC signal, not triggered
+Event 324: no TPC signal, not triggered
+Event 325: no TPC signal, not triggered
+Event 326: no TPC signal, not triggered
+Event 327: no TPC signal, not triggered
+Event 328: no TPC signal, not triggered
+Event 329: no TPC signal, not triggered
+Event 330: no TPC signal, not triggered
+Event 331: no TPC signal, not triggered
+Event 332: no TPC signal, not triggered
+[TPC hit] pos=(-50,42.5876,-1.51074) edep=10.0338 keV
+[TPC hit] pos=(-49.6451,79.7245,27.6844) edep=0.392512 keV
+[TPC hit] pos=(-39.4081,100,41.3241) edep=5.09957 keV
+[TPC hit] pos=(-49.7477,79.7923,27.6669) edep=4.11865 keV
+Event 333: TPC triggered!
+Event 334: no TPC signal, not triggered
+[TPC hit] pos=(-29.1318,25.5069,-6.0767) edep=23.7204 keV
+[TPC hit] pos=(-30.1098,25.7107,-5.6346) edep=0.0462898 keV
+[TPC hit] pos=(-50,29.2558,2.59063) edep=11.7085 keV
+[TPC hit] pos=(-49.7506,90.9297,38.0224) edep=0.196939 keV
+[TPC hit] pos=(-49.4117,91.3017,38.1473) edep=1.02535 keV
+[TPC hit] pos=(-49.6376,90.8335,38.4484) edep=0.54185 keV
+[TPC hit] pos=(-49.8018,90.3474,38.7531) edep=1.39897 keV
+[TPC hit] pos=(-49.6224,90.31,39.2241) edep=0.528441 keV
+[TPC hit] pos=(-49.5651,90.3994,39.7654) edep=1.78681 keV
+[TPC hit] pos=(-49.8098,90.6146,40.2161) edep=0.526082 keV
+[TPC hit] pos=(-49.948,90.6606,40.7467) edep=0.918533 keV
+[TPC hit] pos=(-49.9851,90.6603,41.228) edep=2.33433 keV
+[TPC hit] pos=(-50,90.6794,41.2331) edep=0.037507 keV
+[TPC hit] pos=(-30.0997,25.734,-5.61895) edep=1.67083 keV
+Event 335: TPC triggered!
+Event 336: no TPC signal, not triggered
+Event 337: no TPC signal, not triggered
+Event 338: no TPC signal, not triggered
+Event 339: no TPC signal, not triggered
+Event 340: no TPC signal, not triggered
+Event 341: no TPC signal, not triggered
+Event 342: no TPC signal, not triggered
+Event 343: no TPC signal, not triggered
+Event 344: no TPC signal, not triggered
+Event 345: no TPC signal, not triggered
+Event 346: no TPC signal, not triggered
+Event 347: no TPC signal, not triggered
+Event 348: no TPC signal, not triggered
+Event 349: no TPC signal, not triggered
+Event 350: no TPC signal, not triggered
+Event 351: no TPC signal, not triggered
+[TPC hit] pos=(50,9.31994,26.1827) edep=9.99603 keV
+Event 352: TPC triggered!
+[TPC hit] pos=(-47.1224,35.4192,34.1012) edep=1.86406 keV
+[TPC hit] pos=(-38.8089,40.6944,43.2117) edep=10.7136 keV
+[TPC hit] pos=(-34.9939,47.4896,48.8697) edep=7.02507 keV
+[TPC hit] pos=(-36.4749,47.9447,50) edep=0.507852 keV
+Event 353: TPC triggered!
+Event 354: no TPC signal, not triggered
+Event 355: no TPC signal, not triggered
+Event 356: no TPC signal, not triggered
+Event 357: no TPC signal, not triggered
+Event 358: no TPC signal, not triggered
+Event 359: no TPC signal, not triggered
+Event 360: no TPC signal, not triggered
+Event 361: no TPC signal, not triggered
+Event 362: no TPC signal, not triggered
+Event 363: no TPC signal, not triggered
+Event 364: no TPC signal, not triggered
+[TPC hit] pos=(-50,3.49453,-12.662) edep=0.522238 keV
+Event 365: TPC triggered!
+Event 366: no TPC signal, not triggered
+Event 367: no TPC signal, not triggered
+Event 368: no TPC signal, not triggered
+Event 369: no TPC signal, not triggered
+Event 370: no TPC signal, not triggered
+Event 371: no TPC signal, not triggered
+Event 372: no TPC signal, not triggered
+Event 373: no TPC signal, not triggered
+Event 374: no TPC signal, not triggered
+Event 375: no TPC signal, not triggered
+Event 376: no TPC signal, not triggered
+[TPC hit] pos=(25.0721,0.210517,-47.9886) edep=0.136246 keV
+[TPC hit] pos=(34.4835,6.52735,-41.0378) edep=3.46038 keV
+[TPC hit] pos=(35.938,7.38009,-39.6134) edep=0.126383 keV
+[TPC hit] pos=(50,12.5162,-25.4907) edep=7.53501 keV
+[TPC hit] pos=(49.6274,37.7054,-26.4339) edep=0.53776 keV
+[TPC hit] pos=(49.179,34.6786,-31.333) edep=6.1778 keV
+[TPC hit] pos=(49.3637,28.8429,-31.964) edep=8.38205 keV
+[TPC hit] pos=(49.387,24.8202,-31.3131) edep=4.75463 keV
+[TPC hit] pos=(46.8157,22.1988,-31.1613) edep=6.22867 keV
+[TPC hit] pos=(44.9284,20.6543,-33.4292) edep=5.92681 keV
+[TPC hit] pos=(44.2563,20.5602,-33.8739) edep=1.13866 keV
+[TPC hit] pos=(44.678,21.0458,-33.7384) edep=3.39926 keV
+[TPC hit] pos=(44.5333,20.8884,-34.0115) edep=4.89719 keV
+[TPC hit] pos=(44.5427,20.9086,-34.0185) edep=1.41329 keV
+[TPC hit] pos=(44.523,20.8979,-33.998) edep=1.25395 keV
+[TPC hit] pos=(44.0149,20.7485,-33.784) edep=3.3415 keV
+[TPC hit] pos=(43.9497,20.658,-33.787) edep=3.85876 keV
+[TPC hit] pos=(49.6131,37.6866,-26.424) edep=1.50568 keV
+[TPC hit] pos=(35.9683,7.41459,-39.6543) edep=1.51117 keV
+[TPC hit] pos=(35.9532,7.40679,-39.6535) edep=1.14888 keV
+[TPC hit] pos=(34.4489,6.55553,-41.0104) edep=2.40843 keV
+Event 377: TPC triggered!
+Event 378: no TPC signal, not triggered
+Event 379: no TPC signal, not triggered
+Event 380: no TPC signal, not triggered
+Event 381: no TPC signal, not triggered
+Event 382: no TPC signal, not triggered
+Event 383: no TPC signal, not triggered
+Event 384: no TPC signal, not triggered
+Event 385: no TPC signal, not triggered
+Event 386: no TPC signal, not triggered
+Event 387: no TPC signal, not triggered
+Event 388: no TPC signal, not triggered
+[TPC hit] pos=(-48.2515,7.88998,5.15039) edep=2.7359 keV
+[TPC hit] pos=(-50,10.7667,9.39588) edep=0.305961 keV
+[TPC hit] pos=(-49.9556,14.7628,16.9402) edep=0.438111 keV
+[TPC hit] pos=(-49.9299,14.7647,17.0293) edep=0.244288 keV
+[TPC hit] pos=(-49.9207,14.7684,17.115) edep=0.594547 keV
+[TPC hit] pos=(-49.8936,14.7935,17.1976) edep=0.0487091 keV
+[TPC hit] pos=(-49.7982,14.8645,17.3183) edep=0.114056 keV
+[TPC hit] pos=(-49.7345,14.9582,17.3722) edep=0.296592 keV
+[TPC hit] pos=(-49.6619,15.0964,17.4033) edep=0.681131 keV
+[TPC hit] pos=(-49.6736,15.2617,17.3142) edep=1.06311 keV
+[TPC hit] pos=(-49.5674,15.3781,17.241) edep=1.7974 keV
+[TPC hit] pos=(-49.511,15.4508,17.0203) edep=0.941134 keV
+[TPC hit] pos=(-49.5877,15.4928,16.9487) edep=3.88836 keV
+[TPC hit] pos=(-50,7.47689,5.12709) edep=1.33659 keV
+Event 389: TPC triggered!
+[TPC hit] pos=(38.9235,1.69021,-5.90459) edep=9.84563 keV
+[TPC hit] pos=(15.6763,17.3964,-24.8695) edep=10.7093 keV
+[TPC hit] pos=(-20.3805,30.5617,-38.2709) edep=16.3733 keV
+[TPC hit] pos=(-24.7469,32.3427,-39.4783) edep=2.69288 keV
+[TPC hit] pos=(-31.6056,34.4985,-40.0214) edep=1.73288 keV
+[TPC hit] pos=(-42.7445,36.1793,-40.006) edep=2.78748 keV
+[TPC hit] pos=(-50,36.5338,-40.7456) edep=3.11343 keV
+[TPC hit] pos=(-46.4865,7.95989,-39.9238) edep=1.62259 keV
+[TPC hit] pos=(-40.6501,9.30528,-33.6745) edep=3.92228 keV
+[TPC hit] pos=(-39.9295,11.029,-30.1988) edep=3.41979 keV
+[TPC hit] pos=(-39.9052,11.2958,-29.835) edep=0.0259471 keV
+[TPC hit] pos=(-40.2643,15.544,-27.7668) edep=1.85914 keV
+[TPC hit] pos=(-40.6702,22.6184,-19.9762) edep=7.22959 keV
+[TPC hit] pos=(-44.0104,20.8383,-18.7238) edep=2.29344 keV
+[TPC hit] pos=(-47.9951,18.5175,-17.202) edep=3.61307 keV
+[TPC hit] pos=(-48.3463,18.292,-16.6334) edep=3.99177 keV
+[TPC hit] pos=(-50,17.4548,-16.1222) edep=3.41411 keV
+[TPC hit] pos=(-49.9275,17.1149,-16.3874) edep=0.323167 keV
+[TPC hit] pos=(-49.7495,16.7564,-16.5418) edep=1.01019 keV
+[TPC hit] pos=(-49.7289,16.7113,-16.571) edep=1.07704 keV
+[TPC hit] pos=(-49.5392,16.3487,-16.7622) edep=0.394834 keV
+[TPC hit] pos=(-49.3082,16.0724,-16.8652) edep=0.793428 keV
+[TPC hit] pos=(-49.2056,15.9397,-17.2319) edep=0.466777 keV
+[TPC hit] pos=(-48.8884,15.8985,-17.4606) edep=0.811398 keV
+[TPC hit] pos=(-48.3486,15.7254,-17.5653) edep=1.43216 keV
+[TPC hit] pos=(-48.0161,15.0779,-17.691) edep=1.70662 keV
+[TPC hit] pos=(-47.5972,14.8576,-17.709) edep=6.52427 keV
+[TPC hit] pos=(-47.5485,14.8614,-17.738) edep=2.53564 keV
+[TPC hit] pos=(-49.2258,15.934,-17.2433) edep=1.43406 keV
+[TPC hit] pos=(-49.7196,16.6988,-16.557) edep=1.3134 keV
+[TPC hit] pos=(-48.2263,18.3602,-16.1035) edep=2.74933 keV
+[TPC hit] pos=(-48.4002,18.2224,-16.0033) edep=6.13477 keV
+[TPC hit] pos=(-48.229,18.3704,-16.094) edep=1.01589 keV
+[TPC hit] pos=(-47.9959,18.5161,-17.2033) edep=0.00846229 keV
+[TPC hit] pos=(-48.0691,18.379,-17.3245) edep=5.41357 keV
+[TPC hit] pos=(-44.0064,20.8268,-18.7161) edep=1.02508 keV
+[TPC hit] pos=(-40.2346,15.5523,-27.7581) edep=1.75477 keV
+[TPC hit] pos=(-39.9032,11.2841,-29.8244) edep=1.09605 keV
+[TPC hit] pos=(-39.9793,10.9613,-30.1567) edep=3.46693 keV
+[TPC hit] pos=(-40.0878,9.32235,-33.6494) edep=2.40624 keV
+[TPC hit] pos=(-39.9867,8.96958,-33.5056) edep=5.21199 keV
+[TPC hit] pos=(-39.9784,9.04095,-33.5016) edep=2.93383 keV
+[TPC hit] pos=(-40.0905,9.32673,-33.6366) edep=0.991556 keV
+[TPC hit] pos=(-46.4742,7.95761,-39.9452) edep=1.47237 keV
+[TPC hit] pos=(-42.7495,36.4623,-39.9012) edep=6.96919 keV
+[TPC hit] pos=(-31.61,34.5034,-40.0375) edep=1.1644 keV
+[TPC hit] pos=(-24.7611,32.3075,-39.4814) edep=1.97052 keV
+[TPC hit] pos=(-20.3798,30.5756,-38.265) edep=1.05764 keV
+[TPC hit] pos=(15.7377,17.5367,-24.9014) edep=4.72449 keV
+[TPC hit] pos=(38.9059,1.74723,-5.68845) edep=5.84382 keV
+[TPC hit] pos=(22.7996,0.00844392,-39.3523) edep=0.063142 keV
+[TPC hit] pos=(22.8085,0.00885195,-39.348) edep=0.133537 keV
+[TPC hit] pos=(22.8069,0.00379967,-39.3385) edep=0.349881 keV
+[TPC hit] pos=(22.8004,0.000989899,-39.3319) edep=1.34924 keV
+Event 390: TPC triggered!
+[TPC hit] pos=(7.21753,10.0179,50) edep=4.3269 keV
+[TPC hit] pos=(-14.526,12.4195,36.0517) edep=2.9676 keV
+[TPC hit] pos=(0.805989,0,0.914833) edep=6.60959 keV
+[TPC hit] pos=(0.584914,5.46452,-15.5249) edep=3.37636 keV
+[TPC hit] pos=(-2.07668,11.583,-26.132) edep=3.49948 keV
+[TPC hit] pos=(-30.4099,43.1417,-50) edep=13.7192 keV
+[TPC hit] pos=(-2.06466,11.5807,-26.1501) edep=1.35139 keV
+[TPC hit] pos=(0.737669,4.97462,-15.772) edep=4.14131 keV
+[TPC hit] pos=(0.898173,4.87226,-15.6421) edep=5.93938 keV
+[TPC hit] pos=(-14.5178,12.4307,36.0511) edep=1.00033 keV
+Event 391: TPC triggered!
+Event 392: no TPC signal, not triggered
+Event 393: no TPC signal, not triggered
+Event 394: no TPC signal, not triggered
+[TPC hit] pos=(11.4062,0.431466,-7.76995) edep=0.452271 keV
+[TPC hit] pos=(11.3793,0.79257,-7.74996) edep=0.558252 keV
+[TPC hit] pos=(11.3976,1.18683,-8.0011) edep=0.365911 keV
+[TPC hit] pos=(11.7133,1.69841,-8.34335) edep=0.902797 keV
+[TPC hit] pos=(11.4493,1.64676,-9.2101) edep=1.85652 keV
+[TPC hit] pos=(11.3736,1.62511,-9.38583) edep=0.225814 keV
+[TPC hit] pos=(11.165,1.85047,-10.1014) edep=2.68554 keV
+[TPC hit] pos=(11.3352,2.66221,-10.1012) edep=2.2039 keV
+[TPC hit] pos=(11.1703,3.14763,-9.82648) edep=4.09671 keV
+[TPC hit] pos=(11.4085,3.18769,-9.82935) edep=6.108 keV
+Event 395: TPC triggered!
+Event 396: no TPC signal, not triggered
+Event 397: no TPC signal, not triggered
+Event 398: no TPC signal, not triggered
+Event 399: no TPC signal, not triggered
+Event 400: no TPC signal, not triggered
+Event 401: no TPC signal, not triggered
+Event 402: no TPC signal, not triggered
+[TPC hit] pos=(41.4431,79.6081,-50) edep=3.2229 keV
+Event 403: TPC triggered!
+Event 404: no TPC signal, not triggered
+Event 405: no TPC signal, not triggered
+Event 406: no TPC signal, not triggered
+Event 407: no TPC signal, not triggered
+Event 408: no TPC signal, not triggered
+[TPC hit] pos=(-6.78412,0.0902674,-17.0905) edep=0.507549 keV
+[TPC hit] pos=(-6.66479,0.0431682,-17.2728) edep=0.576226 keV
+[TPC hit] pos=(-6.56136,0.0413844,-17.4588) edep=0.130749 keV
+[TPC hit] pos=(-6.48506,0.0202695,-17.6837) edep=0.193127 keV
+[TPC hit] pos=(-6.46682,0.0351249,-17.9421) edep=0.644431 keV
+[TPC hit] pos=(-6.47354,6.93889e-18,-18.0463) edep=0.135827 keV
+[TPC hit] pos=(-7.34537,0.0232311,-18.9592) edep=0.512312 keV
+[TPC hit] pos=(-7.37872,0.0540121,-18.9595) edep=0.112393 keV
+[TPC hit] pos=(-7.41843,0.078706,-18.9634) edep=0.0617702 keV
+[TPC hit] pos=(-7.44605,0.114324,-18.9738) edep=0.0893988 keV
+[TPC hit] pos=(-7.50717,0.111003,-18.9647) edep=0.24947 keV
+[TPC hit] pos=(-7.48671,0.0559261,-18.9501) edep=0.888654 keV
+[TPC hit] pos=(-7.47667,0.0224255,-18.926) edep=0.496704 keV
+[TPC hit] pos=(-7.45036,0.00108483,-18.9237) edep=0.0576617 keV
+[TPC hit] pos=(-7.43731,0.00724334,-18.9054) edep=0.0251972 keV
+[TPC hit] pos=(-7.42918,0.0127401,-18.8986) edep=0.259491 keV
+[TPC hit] pos=(-7.42237,0.019636,-18.8918) edep=0.0607976 keV
+[TPC hit] pos=(-7.41582,0.0284507,-18.8874) edep=0.079609 keV
+[TPC hit] pos=(-7.40933,0.0357476,-18.8751) edep=0.237969 keV
+[TPC hit] pos=(-7.40089,0.034744,-18.8579) edep=0.0454623 keV
+[TPC hit] pos=(-7.38954,0.0219787,-18.8492) edep=0.0494674 keV
+[TPC hit] pos=(-7.37777,0.0247477,-18.8504) edep=0.0686931 keV
+[TPC hit] pos=(-7.37164,0.0360884,-18.8552) edep=0.159277 keV
+[TPC hit] pos=(-7.38678,0.0459634,-18.855) edep=1.28666 keV
+[TPC hit] pos=(-7.33988,0.0165985,-18.9691) edep=0.00194151 keV
+[TPC hit] pos=(-7.3214,0.0113475,-18.9585) edep=0.0940222 keV
+[TPC hit] pos=(-7.31077,0.0107888,-18.955) edep=0.550889 keV
+[TPC hit] pos=(-7.30567,0.0151548,-18.9464) edep=0.0302206 keV
+[TPC hit] pos=(-7.30076,0.0143671,-18.9367) edep=0.252729 keV
+[TPC hit] pos=(-7.29684,0.0089867,-18.9285) edep=1.20963 keV
+Event 409: TPC triggered!
+Event 410: no TPC signal, not triggered
+[TPC hit] pos=(10.9739,37.9995,38.6411) edep=3.4926 keV
+[TPC hit] pos=(12.7384,46.7741,32.16) edep=2.7196 keV
+[TPC hit] pos=(14.0895,55.818,25.2746) edep=2.56428 keV
+[TPC hit] pos=(24.6445,100,-10.8866) edep=9.72139 keV
+[TPC hit] pos=(14.0917,55.8391,25.2998) edep=1.78529 keV
+[TPC hit] pos=(12.7518,46.7664,32.1522) edep=1.15796 keV
+[TPC hit] pos=(11.1129,37.922,38.5758) edep=4.99636 keV
+Event 411: TPC triggered!
+Event 412: no TPC signal, not triggered
+Event 413: no TPC signal, not triggered
+Event 414: no TPC signal, not triggered
+Event 415: no TPC signal, not triggered
+[TPC hit] pos=(-49.9232,33.2903,-25.9236) edep=15.5569 keV
+[TPC hit] pos=(-50,32.0138,-30.4924) edep=1.42027 keV
+[TPC hit] pos=(-49.9335,33.2565,-25.9024) edep=0.89725 keV
+[TPC hit] pos=(-49.9122,33.2386,-25.8852) edep=0.301087 keV
+[TPC hit] pos=(-49.9044,33.2347,-25.8643) edep=1.38791 keV
+Event 416: TPC triggered!
+Event 417: no TPC signal, not triggered
+Event 418: no TPC signal, not triggered
+Event 419: no TPC signal, not triggered
+Event 420: no TPC signal, not triggered
+[TPC hit] pos=(-34.6252,0.535563,-23.345) edep=0.0933466 keV
+[TPC hit] pos=(-36.9633,26.6492,-18.3285) edep=5.9206 keV
+[TPC hit] pos=(-37.0907,41.861,-17.8999) edep=1.69333 keV
+[TPC hit] pos=(-37.4212,44.0648,-18.4772) edep=0.213148 keV
+[TPC hit] pos=(-40.991,51.319,-17.9627) edep=1.38295 keV
+[TPC hit] pos=(-50,61.2108,-13.9823) edep=5.42579 keV
+[TPC hit] pos=(-40.9748,51.3317,-17.9564) edep=1.33691 keV
+[TPC hit] pos=(-36.9099,44.255,-19.2911) edep=3.49963 keV
+[TPC hit] pos=(-37.094,44.0888,-18.9104) edep=2.98648 keV
+[TPC hit] pos=(-37.1013,44.0809,-18.8609) edep=0.898221 keV
+[TPC hit] pos=(-37.0789,44.0633,-18.8585) edep=1.62054 keV
+[TPC hit] pos=(-37.1103,44.07,-18.8556) edep=1.05831 keV
+[TPC hit] pos=(-37.1438,44.0822,-18.9187) edep=2.36934 keV
+[TPC hit] pos=(-36.9599,44.4497,-19.2285) edep=5.62983 keV
+[TPC hit] pos=(-36.9835,26.6518,-18.3399) edep=1.41324 keV
+[TPC hit] pos=(-34.6383,0.526701,-23.3319) edep=1.29883 keV
+Event 421: TPC triggered!
+Event 422: no TPC signal, not triggered
+Event 423: no TPC signal, not triggered
+Event 424: no TPC signal, not triggered
+Event 425: no TPC signal, not triggered
+Event 426: no TPC signal, not triggered
+Event 427: no TPC signal, not triggered
+Event 428: no TPC signal, not triggered
+Event 429: no TPC signal, not triggered
+Event 430: no TPC signal, not triggered
+Event 431: no TPC signal, not triggered
+Event 432: no TPC signal, not triggered
+Event 433: no TPC signal, not triggered
+Event 434: no TPC signal, not triggered
+Event 435: no TPC signal, not triggered
+Event 436: no TPC signal, not triggered
+Event 437: no TPC signal, not triggered
+Event 438: no TPC signal, not triggered
+Event 439: no TPC signal, not triggered
+Event 440: no TPC signal, not triggered
+Event 441: no TPC signal, not triggered
+Event 442: no TPC signal, not triggered
+Event 443: no TPC signal, not triggered
+Event 444: no TPC signal, not triggered
+Event 445: no TPC signal, not triggered
+Event 446: no TPC signal, not triggered
+Event 447: no TPC signal, not triggered
+Event 448: no TPC signal, not triggered
+Event 449: no TPC signal, not triggered
+Event 450: no TPC signal, not triggered
+[TPC hit] pos=(-14.2066,5.0746,-15.6475) edep=1.72979 keV
+[TPC hit] pos=(-50,19.5892,-30.032) edep=9.84656 keV
+[TPC hit] pos=(-14.2018,5.08993,-15.6447) edep=1.11452 keV
+Event 451: TPC triggered!
+Event 452: no TPC signal, not triggered
+Event 453: no TPC signal, not triggered
+Event 454: no TPC signal, not triggered
+Event 455: no TPC signal, not triggered
+Event 456: no TPC signal, not triggered
+Event 457: no TPC signal, not triggered
+Event 458: no TPC signal, not triggered
+Event 459: no TPC signal, not triggered
+Event 460: no TPC signal, not triggered
+Event 461: no TPC signal, not triggered
+Event 462: no TPC signal, not triggered
+Event 463: no TPC signal, not triggered
+Event 464: no TPC signal, not triggered
+Event 465: no TPC signal, not triggered
+Event 466: no TPC signal, not triggered
+[TPC hit] pos=(-8.26318,0.0332521,-34.8313) edep=0.290455 keV
+[TPC hit] pos=(-8.30604,0.0600272,-34.8512) edep=0.715498 keV
+[TPC hit] pos=(-8.34103,0.0953726,-34.879) edep=0.15704 keV
+[TPC hit] pos=(-8.39642,0.097871,-34.8917) edep=0.436058 keV
+[TPC hit] pos=(-8.44554,0.124864,-34.8992) edep=0.0304665 keV
+[TPC hit] pos=(-8.50256,0.161958,-34.8771) edep=0.326919 keV
+[TPC hit] pos=(-8.5534,0.151677,-34.8026) edep=0.330795 keV
+[TPC hit] pos=(-8.61967,0.122238,-34.7791) edep=0.0782405 keV
+[TPC hit] pos=(-8.67752,0.0984631,-34.6715) edep=0.342309 keV
+[TPC hit] pos=(-8.70691,0.0781867,-34.6309) edep=0.0982265 keV
+[TPC hit] pos=(-8.70799,0.00927217,-34.553) edep=0.158536 keV
+[TPC hit] pos=(-8.7042,3.46945e-18,-34.546) edep=0.507408 keV
+Event 467: TPC triggered!
+Event 468: no TPC signal, not triggered
+Event 469: no TPC signal, not triggered
+Event 470: no TPC signal, not triggered
+Event 471: no TPC signal, not triggered
+Event 472: no TPC signal, not triggered
+Event 473: no TPC signal, not triggered
+Event 474: no TPC signal, not triggered
+Event 475: no TPC signal, not triggered
+Event 476: no TPC signal, not triggered
+Event 477: no TPC signal, not triggered
+Event 478: no TPC signal, not triggered
+Event 479: no TPC signal, not triggered
+Event 480: no TPC signal, not triggered
+Event 481: no TPC signal, not triggered
+Event 482: no TPC signal, not triggered
+Event 483: no TPC signal, not triggered
+Event 484: no TPC signal, not triggered
+Event 485: no TPC signal, not triggered
+Event 486: no TPC signal, not triggered
+Event 487: no TPC signal, not triggered
+Event 488: no TPC signal, not triggered
+Event 489: no TPC signal, not triggered
+Event 490: no TPC signal, not triggered
+Event 491: no TPC signal, not triggered
+Event 492: no TPC signal, not triggered
+Event 493: no TPC signal, not triggered
+[TPC hit] pos=(8.48915,0.026733,-34.6052) edep=1.70698 keV
+[TPC hit] pos=(-39.8111,2.97762,-19.1911) edep=8.04142 keV
+[TPC hit] pos=(-38.2516,3.56407,-29.6557) edep=6.48555 keV
+[TPC hit] pos=(-39.5138,6.01377,-31.3841) edep=1.5329 keV
+[TPC hit] pos=(-40.1934,10.2096,-33.6743) edep=2.41848 keV
+[TPC hit] pos=(-42.956,11.5324,-37.4037) edep=2.47491 keV
+[TPC hit] pos=(-43.3421,12.3924,-37.6987) edep=0.375249 keV
+[TPC hit] pos=(-43.4102,14.8568,-36.8223) edep=1.56362 keV
+[TPC hit] pos=(-41.9708,17.6625,-30.7771) edep=8.17522 keV
+[TPC hit] pos=(-44.6483,21.8513,-30.0578) edep=5.52182 keV
+[TPC hit] pos=(-44.7784,25.0188,-30.5256) edep=4.41539 keV
+[TPC hit] pos=(-45.0733,25.0101,-30.4584) edep=0.219598 keV
+[TPC hit] pos=(-45.4876,25.0342,-32.8259) edep=6.35999 keV
+[TPC hit] pos=(-45.8938,25.1041,-33.5442) edep=6.20666 keV
+[TPC hit] pos=(-46.0759,25.2528,-33.6574) edep=6.39368 keV
+[TPC hit] pos=(-45.1089,25.0324,-30.3919) edep=3.10213 keV
+[TPC hit] pos=(-44.764,25.0572,-30.4981) edep=2.32542 keV
+[TPC hit] pos=(-43.4008,14.8613,-36.8419) edep=1.36842 keV
+[TPC hit] pos=(-43.3459,12.39,-37.6837) edep=1.08535 keV
+[TPC hit] pos=(-42.9447,11.5132,-37.4867) edep=3.27811 keV
+[TPC hit] pos=(-39.5014,6.03318,-31.3723) edep=1.5154 keV
+[TPC hit] pos=(-38.2312,3.56096,-29.6643) edep=1.37027 keV
+[TPC hit] pos=(8.47746,0.042024,-34.5827) edep=0.0262003 keV
+[TPC hit] pos=(8.47451,0.0645346,-34.5638) edep=0.181165 keV
+[TPC hit] pos=(8.47563,0.092965,-34.539) edep=0.29881 keV
+[TPC hit] pos=(8.48351,0.119421,-34.4925) edep=0.416271 keV
+[TPC hit] pos=(8.54203,0.139558,-34.4611) edep=0.409554 keV
+[TPC hit] pos=(8.6132,0.125428,-34.4421) edep=0.291305 keV
+[TPC hit] pos=(8.64698,0.0975925,-34.4325) edep=0.382985 keV
+[TPC hit] pos=(8.68467,0.104665,-34.4013) edep=0.666917 keV
+[TPC hit] pos=(8.69436,0.104919,-34.4192) edep=1.29389 keV
+[TPC hit] pos=(8.65744,0.110497,-34.4281) edep=1.15348 keV
+Event 494: TPC triggered!
+Event 495: no TPC signal, not triggered
+Event 496: no TPC signal, not triggered
+Event 497: no TPC signal, not triggered
+Event 498: no TPC signal, not triggered
+Event 499: no TPC signal, not triggered

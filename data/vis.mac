@@ -1,0 +1,9 @@
+/vis/open TSGQt
+/vis/drawVolume
+/vis/viewer/set/viewpointVector 1 1 1
+/vis/scene/add/axes 0 0 0 50 mm
+/vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByCharge
+/vis/scene/endOfEventAction accumulate
+#/tracking/verbose 1
+#/run/beamOn 5
