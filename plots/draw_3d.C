@@ -32,7 +32,7 @@ void draw_3d() {
         for (int view = 0; view < 2; view++) {
             c->cd(view + 1);
             TH3F* frame = new TH3F(Form("frame%d", view),
-                Form("Event %d true track (%s);X [mm];Y [mm];Z (drift) [mm]",
+                Form("Event %d true track (%s);X [mm] (EricaNext);Y [mm] (EricaNext);Z (drift, from #mu-PIC) [mm]",
                      targetEvent, view == 0 ? "view 1" : "view 2"),
                 2, xmin - pad, xmax + pad,
                 2, ymin - pad, ymax + pad,

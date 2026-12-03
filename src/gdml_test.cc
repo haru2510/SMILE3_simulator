@@ -15,33 +15,65 @@
 #include <unordered_map>
 #include <cstdlib>
 #include <string>
+#include <algorithm>
+
+// 座標系: 出力(hit*, elec*)はすべてEricaNextの検出器座標 [mm]
+// (EricaNext calib/detector_coordinates/README.md):
+//   原点 = μ-PICの中央(基板の下の面)、X: 西→東、Y: 北→南、Z: 下向き(ドリフト方向)。
+//   CAD(SM3_Inner_3atm.step、z上向き)との関係: X = y_CAD, Y = x_CAD, Z = 427.04 - z_CAD。
+// このGDML(SMILE3_for_G4_v4import_test8の系統)のワールド座標(Y上向き)とCADの関係は
+//   x_CAD = X_world, y_CAD = -Z_world, z_CAD = Y_world - 50
+// (EricaNextのSTEPとtest8のSTEPで部品の外形を突き合わせ、HAなど432部品が0.05mm以内で一致。
+//  ドリフトケージの天板・GEM_0も0.2mm以内で一致。μ-PICはtest8が1.45mm上にずれている)。
+// よって EricaNext = (-Z_world, X_world, 477.04 - Y_world)。
+static const double kZUpicCad = 427.04;      // mm, μ-PIC基板の下の面のz_CAD (EricaNextの定義)
+static const double kWorldYOfCadZ0 = 50.0;   // mm, z_CAD=0 のワールドY
+static G4ThreeVector WorldToEricaNext(const G4ThreeVector& w) {
+    return G4ThreeVector(-w.z(), w.x(), kZUpicCad + kWorldYOfCadZ0 - w.y());
+}
+
+// GEMの位置 (EricaNext TOT_Skewness.z_gem_mm と同じ)。今の構成(GEM 1枚)は5mm。
+// GDMLもこれに合わせ、CADのGEM_0の箔(Z≈10mm)を外してZ=5mmに箔を置いてある(step_to_gdml.py)。
+// ドリフト距離・時間はこの面から測る(EricaNextは Z = pitch_z × (clock - offset) + Z_GEM で戻す)。
+static const double kZGem = 5.0; // mm
 
 // TPCのドリフト拡散パラメータ
 // Magboltz計算値 (2atm, 145V/cm, ArCF4isoC4H10 95:3:2)
-// 【2026-08-27 test8.gdml切り替えに伴い軸を再度変更】
-// test8.gdmlはdrift_cage_flexがワールド直下にX軸90°回転で配置されているため、
-// ドリフト軸(TPCローカルZ)はワールドY軸に対応する(local→global変換:
-// global=(tx,ty,tz)+(localX,localZ,-localY)、tx≈0,ty=150.001,tz≈0)。
-// 読み出し面はワールドX,Z平面になる(2026-08-26時点はワールドZ軸がドリフト・
-// X,Y平面が読み出しだったが、test8.gdmlでまた入れ替わった)。
-// 変数名(g_elecZ, imgZStrip等)はROOTツリー/plots側との互換性のため変更せず、
-// 中身の座標軸の割り当てだけをここで切り替えている
-// (pos.y()→ドリフト軸、pos.x()とpos.z()→読み出し面の2軸、という対応で
-// MySteppingAction内に反映済み)。
-static const double kDiffTrans = 0.257671; // mm / sqrt(cm)  横方向(読み出し面)
-static const double kDiffLongi = 0.291246; // mm / sqrt(cm)  ドリフト軸方向
-static const double kTpcAnodeZ = 458.001; // mm (ワールドY座標、GEM/アノード側の境界= drift_cage_flexのy位置150.001+TPC_solidのlocal zMax 308、ドリフト距離の基準点)
+static const double kDiffTrans = 0.257671; // mm / sqrt(cm)  横方向(X,Y)
+static const double kDiffLongi = 0.291246; // mm / sqrt(cm)  ドリフト方向(Z)
 
 // 電離電子統計 (SMILE_tool_box TPC_emulator.cxx の値、ガス組成のみに依存)
 // W値: Ar:CF4:iC4H10 = 95:3:2 の重み付き平均
 static const double kWValueEV = 26.4 * 0.95 + 54.0 * 0.03 + 26.0 * 0.02; // eV/電子対
 static const double kFanoFactor = 0.20;
 
-// 読み出し面(X-Y平面)のストリップトリガー判定パラメータ
-// 128*6=768ストリップ、ピッチ0.4mm (ユーザー指定、X軸・Y軸とも共通)
+// 読み出し: μ-PIC 4枚(パネル0〜3)、各パネルにアノード・カソード384本ずつ、ピッチ0.4mm。
+// ストリップ番号はEricaNextと同じ通し番号(パネル×384 + パネル内の番号、0〜1535)。
+// パネルと軸の対応は EricaNext TOT_Skewness::Get_TPC_XYZ の逆:
+//   パネル0: X≥0, Y<0  アノード→X、カソード→Y
+//   パネル1: X≥0, Y≥0  アノード→Y、カソード→X
+//   パネル2: X<0,  Y≥0  アノード→X、カソード→Y
+//   パネル3: X<0,  Y<0  アノード→Y、カソード→X
 static const double kStripPitch = 0.4; // mm (400um)
-static const int kNumStrips = 128 * 6; // 768本
-static const double kTpcHalfSize = kNumStrips * kStripPitch / 2.0; // mm (153.6mm、TPCのX,Y方向の半幅)
+static const int kStripsPerPanel = 384;
+static const int kNumStrips = 4 * kStripsPerPanel; // アノード・カソードそれぞれ1536本
+static const double kUpicHalfSize = kStripsPerPanel * kStripPitch; // mm (153.6mm)
+
+// (X, Y) [mm] からアノード・カソードの通し番号を返す。μ-PICの外ならfalse。
+static bool StripsAt(double x, double y, int& anode, int& cathode) {
+    if (std::abs(x) >= kUpicHalfSize || std::abs(y) >= kUpicHalfSize) return false;
+    auto idx = [](double v) { return static_cast<int>(std::floor(v / kStripPitch)); };
+    int panel, a, c;
+    if (x >= 0 && y < 0)       { panel = 0; a = idx(x);  c = idx(y + kUpicHalfSize); }
+    else if (x >= 0)           { panel = 1; a = idx(y);  c = idx(kUpicHalfSize - x); }
+    else if (y >= 0)           { panel = 2; a = idx(-x); c = idx(kUpicHalfSize - y); }
+    else                       { panel = 3; a = idx(-y); c = idx(x + kUpicHalfSize); }
+    a = std::min(std::max(a, 0), kStripsPerPanel - 1);
+    c = std::min(std::max(c, 0), kStripsPerPanel - 1);
+    anode = panel * kStripsPerPanel + a;
+    cathode = panel * kStripsPerPanel + c;
+    return true;
+}
 
 // ガス増幅ゲイン (GEM+uPIC合計、T2Kガスでの実機必要値)
 // 1電子ごとのゆらぎは本来Polya分布(theta=0.5〜0.65)だが、簡略化のため
@@ -72,8 +104,11 @@ static const int kStripGroupSize = 32;
 static const double kBaselineFluc = 21.481;
 
 // ドリフト軸(Z)のタイムビン化パラメータ
-// ドリフト速度はMagboltz計算値 (2atm, 145V/cm, ArCF4isoC4H10 95:3:2)
-static const double kDriftVelocity = 34.6017e-3; // mm/ns (=34.6017 um/ns)
+// ドリフト速度は暫定値。Magboltz計算値 (2atm, 145V/cm, ArCF4isoC4H10 95:3:2) は
+// 34.6017 um/ns だったが、145V/cmの出典が不明で、SMILE-2+実測(約0.383 mm/clock
+// = 38.3 um/ns)より1割ほど遅いため、SMILE-3の実際のドリフト電場が分かるまで
+// 39 um/ns にしておく。拡散係数(kDiffTrans/kDiffLongi)は145V/cmの計算値のまま。
+static const double kDriftVelocity = 39.0e-3; // mm/ns (=39 um/ns)
 static const double kTimeBinWidth = 10.0;        // ns/bin
 static const int kNumTimeBins = 1024;
 
@@ -88,7 +123,8 @@ std::vector<double> g_hitX, g_hitY, g_hitZ, g_hitE; // G4ステップの真の�
 std::vector<double> g_elecX, g_elecY, g_elecZ, g_elecE;
 
 // 飛跡画像 (ストリップ番号, タイムビン, エネルギー) のスパース表現。
-// X面・Z面それぞれ独立の読み出し面として保存する。
+// imgX* = アノード、imgZ* = カソード (ブランチ名はplots/*.Cとの互換のため据え置き)。
+// ストリップ番号は0〜1535の通し番号(StripsAt参照)。
 std::vector<int> g_imgXStrip, g_imgXTime;
 std::vector<double> g_imgXE;
 std::vector<int> g_imgZStrip, g_imgZTime;
@@ -98,11 +134,9 @@ class MyDetectorConstruction : public G4VUserDetectorConstruction {
 public:
     G4VPhysicalVolume* Construct() override {
         G4GDMLParser parser;
-        // 2026-08-27: TPC_encoderの傾き修正・与圧容器オーバーラップ修正・
-        // 例外ハンドラの根本原因修正を反映した最新の検証済みジオメトリに変更
-        // (以前のetcc_multi.gdmlは2026-08-26時点の古いジオメトリで、
-        // 今日の修正が一切反映されていなかった)。
-        parser.Read("SMILE3_for_G4_v4import_test8.gdml", false); // スキーマ検証は無効化 (xerces-cがcern.chのリダイレクトを辿れず失敗するため)
+        // test8のSTEPから src/step_to_gdml.py で作ったもの。3気圧容器の中は全部ガス
+        // (VesselGas_LV)で、そのうちドリフト領域(TPC_LV、EricaNextの Z = 5.0〜316.5 mm)が有感。
+        parser.Read("SMILE3_for_G4_v4import_test8_gas3.gdml", false); // スキーマ検証は無効化 (xerces-cがcern.chのリダイレクトを辿れず失敗するため)
 
         // TPC内の電離損失ステップを40umごとに強制的に区切る
         // (SMILE_tool_box SimpleETCC_Geo.cxx / SMILE_PhysicsList.cxx と同じ設定)
@@ -129,15 +163,19 @@ public:
 #include "G4ThreeVector.hh"
 #include "G4Event.hh"
 
-// 【2026-08-27】少数の代表方向×大量発射方式に変更。TPC中心を囲む球面上の
-// 1点(コマンドライン引数で指定した方向)から、TPC中心へ向けて撃つ。
-// 半径600mmは与圧容器の実測範囲(X:±550, Y:125〜630, Z:±550、TPC中心
-// (0,309.25,0)基準)を確実に超える(=常に容器の外から発射する)値として選定。
-// TPCローカルZ=10.5〜308mm(local→global変換 global=(tx,ty,tz)+(localX,localZ,-localY)、
-// drift_cage_flex position y=150.001mm)から、TPC中心はワールドY≈150.001+(10.5+308)/2≈309.25mm。
+// EricaNextの座標の方向ベクトルをワールドの方向に直す (WorldToEricaNextの逆、平行移動なし)
+static G4ThreeVector EricaNextDirToWorld(const G4ThreeVector& d) {
+    return G4ThreeVector(d.y(), -d.z(), -d.x());
+}
+
+// 少数の代表方向×大量発射方式。TPCの中央付近を囲む球面上の1点(コマンドライン
+// 引数で指定した方向)から、中央へ向けて撃つ。
+// 中心はEricaNextの (0, 0, 167.79) mm (= ワールド (0, 309.25, 0))。
+// 半径600mmは与圧容器の実測範囲(ワールドで X:±550, Y:125〜630, Z:±550)を
+// 確実に超える(=常に容器の外から発射する)値として選定。
 class MyPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction {
 public:
-    MyPrimaryGeneratorAction(const G4ThreeVector& outwardDir) {
+    MyPrimaryGeneratorAction(const G4ThreeVector& outwardDirEricaNext) {
         fGun = new G4ParticleGun(1);  // 1イベントにつき1粒子
 
         G4ParticleDefinition* particle =
@@ -145,7 +183,7 @@ public:
         fGun->SetParticleDefinition(particle);
         fGun->SetParticleEnergy(1.0 * MeV);
 
-        G4ThreeVector unitDir = outwardDir.unit();
+        G4ThreeVector unitDir = EricaNextDirToWorld(outwardDirEricaNext).unit();
         G4ThreeVector centre(0, 309.25 * mm, 0);
         double radius = 600.0 * mm;
         fGun->SetParticlePosition(centre + radius * unitDir);
@@ -187,14 +225,11 @@ public:
             g_diagTpcHitSteps++;
             if (!g_diagCountedThisEvent) { g_diagCountedThisEvent = true; g_diagTpcHitEvents++; }
             g_tpcHit = true;
-            G4ThreeVector pos = step->GetTrack()->GetPosition();
+            G4ThreeVector pos = WorldToEricaNext(step->GetTrack()->GetPosition() / CLHEP::mm);
             double edepKeV = edep / CLHEP::keV;
-            // 2026-08-27: test8.gdmlではドリフト軸=ワールドY。ROOTツリー側の
-            // 変数名(hitZ=ドリフト軸、hitX/hitY=読み出し面)との互換性を保つため、
-            // 中身はpos.y()をhitZに、pos.z()をhitYに割り当てる。
             g_hitX.push_back(pos.x());
-            g_hitY.push_back(pos.z());
-            g_hitZ.push_back(pos.y());
+            g_hitY.push_back(pos.y());
+            g_hitZ.push_back(pos.z());
             g_hitE.push_back(edepKeV);
 
             // 電離電子数を統計的に決定 (W値 + Fano因子, SMILE_tool_box TPC_emulator.cxxと同じ手法)
@@ -207,21 +242,17 @@ public:
             double eachE = edepKeV / nElectrons;
 
             // ドリフト拡散スミアリング: sigma = coeff * sqrt(drift_length[cm])
-            // ドリフト距離 = アノード(GEM側、ワールドY=kTpcAnodeZ)までの残り距離
-            // 【2026-08-27】test8.gdmlではドリフト軸=ワールドY(pos.z()ではなくpos.y())。
-            double driftCm = (kTpcAnodeZ - pos.y()) / CLHEP::cm;
+            // ドリフト距離 = GEM(Z = kZGem)までの距離 [mm → cm]
+            double driftCm = (pos.z() - kZGem) / 10.0;
             if (driftCm < 0) driftCm = 0;
-            double sigmaT = kDiffTrans * std::sqrt(driftCm) * CLHEP::mm;
-            double sigmaL = kDiffLongi * std::sqrt(driftCm) * CLHEP::mm;
+            double sigmaT = kDiffTrans * std::sqrt(driftCm); // mm
+            double sigmaL = kDiffLongi * std::sqrt(driftCm); // mm
 
-            // 電子1個ずつ独立に拡散させる (elecX/elecYが読み出し面=横方向、
-            // elecZがドリフト軸=縦方向という変数名の意味は維持しつつ、
-            // 中身はワールドX,Zを読み出し面に、ワールドYをドリフト軸に割り当てる
-            // (2026-08-27、test8.gdmlの軸配置に合わせて変更)。
+            // 電子1個ずつ独立に拡散させる (X,Yが横方向、Zがドリフト方向)
             for (int e = 0; e < nElectrons; e++) {
                 g_elecX.push_back(pos.x() + g_rndm->Gaus(0, sigmaT));
-                g_elecY.push_back(pos.z() + g_rndm->Gaus(0, sigmaT));
-                g_elecZ.push_back(pos.y() + g_rndm->Gaus(0, sigmaL));
+                g_elecY.push_back(pos.y() + g_rndm->Gaus(0, sigmaT));
+                g_elecZ.push_back(pos.z() + g_rndm->Gaus(0, sigmaL));
                 g_elecE.push_back(eachE);
             }
         }
@@ -264,17 +295,16 @@ private:
         double delay = g_rndm->Uniform(10); // イベント全体で共通のタイミングジッタ
 
         for (size_t i = 0; i < g_elecX.size(); i++) {
-            // ドリフト時間: アノード(Z=kTpcAnodeZ)までの残り距離から計算 (Zがドリフト軸)
-            double driftTimeNs = (kTpcAnodeZ - g_elecZ[i]) / kDriftVelocity;
+            // ドリフト時間: GEM(Z = kZGem)までの距離から計算
+            double driftTimeNs = (g_elecZ[i] - kZGem) / kDriftVelocity;
+            if (driftTimeNs < 0) continue;
             int tOffset = static_cast<int>(std::floor(driftTimeNs));
             int timeBinBase = tOffset / 10;
-            if (timeBinBase < 0 || timeBinBase >= kNumTimeBins) continue;
+            if (timeBinBase >= kNumTimeBins) continue;
 
-            // 読み出し面はX,Y平面 (Zはドリフト軸なのでストリップ座標には使わない)
-            int xStrip = static_cast<int>(
-                std::floor((g_elecX[i] + kTpcHalfSize) / kStripPitch));
-            int zStrip = static_cast<int>(
-                std::floor((g_elecY[i] + kTpcHalfSize) / kStripPitch));
+            // xStrip = アノード、zStrip = カソードの通し番号
+            int xStrip, zStrip;
+            if (!StripsAt(g_elecX[i], g_elecY[i], xStrip, zStrip)) continue;
 
             // ガス増幅ゲイン (theta=0近似の指数分布でゆらぎを持たせる)
             double gain = g_rndm->Exp(1.0) * kGasGain;
@@ -347,14 +377,13 @@ private:
 
 int main(int argc, char** argv) {
     // 引数: <dirX> <dirY> <dirZ> [nEvents] [outFile]
-    // <dirX,Y,Z>はTPC中心から見た「外向き」方向(発射点=中心+600mm*この単位ベクトル、
-    // 発射方向はその逆=中心向き)。省略時はY軸(0,1,0)、nEvents省略時5000、
-    // outFile省略時tpc_results.root。
-    // 【2026-08-27】少数の代表方向×大量発射方式のため追加(複数方向を別プロセスで
-    // 並行実行し、方向ごとに別のROOTファイルへ出力できるようにするため)。
+    // <dirX,Y,Z>はTPC中心から見た「外向き」方向で、EricaNextの座標
+    // (発射点=中心+600mm*この単位ベクトル、発射方向はその逆=中心向き)。
+    // 省略時は(0,0,-1)=上(μ-PIC側)から、nEvents省略時5000、outFile省略時tpc_results.root。
+    // 複数方向を別プロセスで並行実行し、方向ごとに別のROOTファイルへ出力できる。
     double dx = argc > 1 ? std::atof(argv[1]) : 0.0;
-    double dy = argc > 2 ? std::atof(argv[2]) : 1.0;
-    double dz = argc > 3 ? std::atof(argv[3]) : 0.0;
+    double dy = argc > 2 ? std::atof(argv[2]) : 0.0;
+    double dz = argc > 3 ? std::atof(argv[3]) : -1.0;
     int nEvents = argc > 4 ? std::atoi(argv[4]) : 5000;
     std::string outFile = argc > 5 ? argv[5] : "tpc_results.root";
     G4ThreeVector outwardDir(dx, dy, dz);
@@ -401,7 +430,7 @@ int main(int argc, char** argv) {
     G4UImanager* UI = G4UImanager::GetUIpointer();
     UI->ApplyCommand("/tracking/verbose 0"); // 2026-08-27: 5000発の本番統計取得用に無効化(単発デバッグ時は1に戻す)
 
-    G4cout << "Direction (outward from centre): (" << dx << "," << dy << "," << dz
+    G4cout << "Direction (outward from centre, EricaNext coordinates): (" << dx << "," << dy << "," << dz
            << ")  nEvents=" << nEvents << "  outFile=" << outFile << G4endl;
 
     runManager->BeamOn(nEvents);

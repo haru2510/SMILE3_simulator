@@ -2,7 +2,7 @@ void draw_hitmap() {
     gStyle->SetOptStat(0);
 
     const double kThresholdKeV = -1e9; // 既にステージ1/2の閾値判定済みなので追加フィルタ不要
-    const double kStripMin = 0, kStripMax = 768;   // 検出器の固定範囲 (0.4mmピッチ x 768 = 307.2mm、X/Y共通)
+    const double kStripMin = 0, kStripMax = 1536;  // 通し番号の固定範囲 (μ-PIC 4枚 x 384本、アノード/カソード共通)
     const double kTimeMin = 0, kTimeMax = 1024;    // タイムビンの固定範囲 (kNumTimeBins)
 
     TFile* f = TFile::Open("/home/onoda/D_ETCC/data/tpc_results.root");
@@ -41,7 +41,7 @@ void draw_hitmap() {
         c->Divide(2, 1);
 
         c->cd(1);
-        TH2F* frameX = new TH2F("frameX", Form("Event %d: X-plane hit map (trigger-confirmed);X strip;time bin (10ns)", eventID),
+        TH2F* frameX = new TH2F("frameX", Form("Event %d: anode hit map (trigger-confirmed);anode strip (EricaNext numbering);time bin (10ns)", eventID),
                                  10, kStripMin, kStripMax, 10, kTimeMin, kTimeMax);
         frameX->Draw();
         gX->SetMarkerStyle(21);
@@ -50,7 +50,7 @@ void draw_hitmap() {
         gX->Draw("P SAME");
 
         c->cd(2);
-        TH2F* frameZ = new TH2F("frameZ", Form("Event %d: Y-plane hit map (trigger-confirmed);Y strip;time bin (10ns)", eventID),
+        TH2F* frameZ = new TH2F("frameZ", Form("Event %d: cathode hit map (trigger-confirmed);cathode strip (EricaNext numbering);time bin (10ns)", eventID),
                                  10, kStripMin, kStripMax, 10, kTimeMin, kTimeMax);
         frameZ->Draw();
         gZ->SetMarkerStyle(21);

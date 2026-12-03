@@ -1,9 +1,12 @@
+import math
 import re
 import sys
+import numpy as np
 import pyg4ometry
 import pyg4ometry.pyoce as pyoce
 import pyg4ometry.geant4 as g4
 import pyg4ometry.gdml as gdml
+from pyg4ometry.transformation import tbxyz2matrix, matrix2tbxyz
 
 stepFile = sys.argv[1] if len(sys.argv) > 1 else "../SMILE3_for_G4_v4import_test9.step"
 gdmlFile = sys.argv[2] if len(sys.argv) > 2 else "../data/SMILE3_for_G4_v4import_test9.gdml"
@@ -176,40 +179,133 @@ else:
 # (詳細はNotion「SMILE3 simulator 製作ログ」2026-08-26参照)。
 worldSolid = g4.solid.Box("manualWorldSolid", worldBoxSize, worldBoxSize, worldBoxSize, reg, "mm")
 world = g4.LogicalVolume(worldSolid, "G4_Galactic", "manualWorld", reg)
-for dv in av.daughterVolumes:
-    world.add(dv)
 
-# --- TPC有感領域(ガスボリューム) ------------------------------------
-# ドリフトケージは構造材(枠・抵抗・配線・GEM面)だけで、中身の
-# ガス空間が無いと粒子飛跡・電離のシミュレーションができない。
-# 寸法はユーザー指定: x,y ∈ [-164, 164] mm, z ∈ [10, 308] mm だったが、
-# geom_test.ccのオーバーラップ検査で、側面パネル内側の配線部品(_2枝番、Cu)が
-# z≈10.2〜10.25mmまで下がってきていて下端(z=10mm)と0.2〜0.25mm重なることが
-# 判明したため、zMinを10.5mmに引き上げて回避している。
+# --- ガスの材質 -----------------------------------------------------------
 # 材質はsrc/build_etcc.py / gdml_test.ccと同じ組成 (Ar:CF4:iC4H10 = 95:3:2 体積比)。
 # 命名もそれらと揃える (TPC_gas / TPC_solid / TPC_LV / TPC)。
+# 密度は実機の 2 atm・20 °C の理想気体の値 (平均モル質量 41.753 g/mol → 3.471e-3 g/cm^3)。
+# 以前の 1.86e-3 は 1 atm・0 °C 相当で、ガス中の相互作用を約半分に見積もっていた。
 Arel = g4.ElementSimple("Ar_custom", "Ar", 18, 39.948, reg)
 Fel = g4.ElementSimple("F_custom", "F", 9, 18.998, reg)
-tpcGasMat = g4.MaterialCompound("TPC_gas", 1.86e-3, 4, registry=reg, state="gas")
+tpcGasMat = g4.MaterialCompound("TPC_gas", 3.471e-3, 4, registry=reg, state="gas")
 tpcGasMat.add_element_massfraction(Arel, 0.9089)
 tpcGasMat.add_element_massfraction(Cel, 0.0316)
 tpcGasMat.add_element_massfraction(Fel, 0.0546)
 tpcGasMat.add_element_massfraction(Hel, 0.0048)
 
+# --- 3気圧容器の中のガス ------------------------------------------------
+# 実機では3気圧容器(upper_3atm + bottom_3atm)の中が全部ガス。容器の内側の空間を
+# ポリコーン(VesselGas)で表し、容器の壁とbottom_1atm以外の部品をすべてその娘にする。
+# 断面は容器の内壁(テッセレーション)を0.25mmごとの高さで切って求めた最小半径から
+# 0.3mm内側(tools/vessel_profile/vessel_profile.py)。値はワールド座標の(Y, r) [mm]。
+#  - 下端 Y=-282: 底の首の内径部(r=110.76)の下端。CADでは首の先は開いている
+#    (実機ではフタかバルブがあるはず)ので、そこから下はガスにしていない。
+#  - Y=110〜125: bottom_3atmの内側のつば(r=449.75)。SM3_3atm_igetaの脚はY=125の面に乗る。
+#  - 上端 Y=620.5: 上ドームの頂点付近(r<50)は省いた。
+VESSEL_WALLS = {"upper_3atm", "bottom_3atm", "bottom_1atm"}
+VESSEL_GAS_PROFILE = [
+    (-282.0, 110.46), (-212.75, 110.46), (-212.75, 195.72), (-212.5, 195.72),
+    (-184.0, 291.51), (-146.75, 368.67), (-104.75, 424.66), (-62.0, 459.38),
+    (-18.25, 476.92), (97.5, 479.36), (110.0, 479.45), (110.0, 449.45),
+    (125.0, 449.45), (125.0, 499.45), (394.25, 497.29), (439.0, 480.96),
+    (484.5, 445.6), (528.75, 388.33), (568.25, 308.31), (598.75, 208.0),
+    (617.0, 94.32), (620.25, 51.42), (620.5, 51.42),
+]
+topNames = {dv.logicalVolume.name for dv in av.daughterVolumes}
+if VESSEL_WALLS <= topNames:
+    vesselGasSolid = g4.solid.Polycone(
+        "VesselGas_solid", 0, 2 * math.pi,
+        [y for y, _ in VESSEL_GAS_PROFILE], [0.0] * len(VESSEL_GAS_PROFILE),
+        [r for _, r in VESSEL_GAS_PROFILE], reg, "mm", "rad")
+    vesselGasLV = g4.LogicalVolume(vesselGasSolid, tpcGasMat, "VesselGas_LV", reg)
+    # ポリコーンの軸(ローカルz)をワールドの+Yに向ける。GDMLの回転(x=+90°)は
+    # 能動回転Rx(-90°)で、z→+Yになる。
+    gasRot = [math.pi / 2, 0, 0]
+    g4.PhysicalVolume(gasRot, [0, 0, 0], vesselGasLV, "VesselGas", world, reg)
+    # GDMLの回転角aの能動回転行列は tbxyz2matrix(a).T (G4GDMLは回転の逆行列で置く)。
+    # ワールドでの配置(Md, td)をVesselGasの中の配置(Mg^T Md, Mg^T td)に直す。
+    Mg = tbxyz2matrix(gasRot).T
+    for dv in av.daughterVolumes:
+        if dv.logicalVolume.name in VESSEL_WALLS:
+            world.add(dv)
+            continue
+        Md = tbxyz2matrix(dv.rotation.eval()).T
+        td = np.array(dv.position.eval())
+        Ml, tl = Mg.T @ Md, Mg.T @ td
+        dv.rotation = gdml.Defines.Rotation(dv.name + "_rot", *matrix2tbxyz(Ml.T), "rad", reg, False)
+        dv.position = gdml.Defines.Position(dv.name + "_pos", *tl, "mm", reg, False)
+        dv.motherVolume = vesselGasLV
+        vesselGasLV.add(dv)
+else:
+    # 与圧容器の無いSTEP(drift_cage_flex単体など)は従来通りワールドに平置き
+    for dv in av.daughterVolumes:
+        world.add(dv)
+
+# --- GEM: 実機は1枚、Z = 5 mm ---------------------------------------------
+# CADは2枚GEMの構成で、GEM_0の箔(GEM_Drift_Cu: paper + 電極のCu、
+# GEM_0_connection_Cu)がEricaNextの Z ≈ 9.7〜9.9 mm にあり、GEM_1の箔は無い。
+# 実機は1枚GEMで Z = 5 mm (EricaNextの Z_GEM)。CADのGEM_0の箔を外し、
+# GEM_1の枠(Drift_GEM_1_peek)の開口(Z = 4.65〜8.65で±165mm、その下は±156mmの段)に
+# 箔を置く。箔の上の面(ドリフト側)を Z = 5.0 にそろえる。
+# 箔は標準的なGEM(ポリイミド50µm + 両面Cu 5µm)の一様な板で近似し、穴は入れていない。
+GEM_FOIL_PARTS = {"GEM_Drift_Cu", "GEM_0_connection_Cu"}
+gemZ = 5.0  # mm (EricaNextのZ、箔の上の面)
+gemFoilHalf = 164.9  # mm (GEM_1の枠の開口±165の内側)
+gemCuThick, gemPiThick = 0.005, 0.050  # mm
+if worldName != "drift_cage_flex" and "drift_cage_flex" in reg.logicalVolumeDict:
+    dcf = reg.logicalVolumeDict["drift_cage_flex"]
+    removed = [dv for dv in dcf.daughterVolumes if dv.logicalVolume.name in GEM_FOIL_PARTS]
+    if {dv.logicalVolume.name for dv in removed} != GEM_FOIL_PARTS:
+        raise RuntimeError(f"GEM_0の箔の部品が見つからない: {[dv.name for dv in removed]}")
+    for dv in removed:
+        dcf.daughterVolumes.remove(dv)
+        dcf._daughterVolumesDict.pop(dv.name, None)
+    print(f"GEM_0の箔を外しました: {[dv.name for dv in removed]}")
+    # drift_cage_flexのローカル z = 327.04 - Z (z_CAD = z_local + 100, Z = 427.04 - z_CAD)
+    zTop = 327.04 - gemZ
+    layers = [("GEM_top_Cu", copperMat, gemCuThick), ("GEM_base_polyimide", kaptonMat, gemPiThick),
+              ("GEM_bottom_Cu", copperMat, gemCuThick)]
+    z = zTop
+    for name, mat, t in layers:
+        sol = g4.solid.Box(name + "_solid", gemFoilHalf * 2, gemFoilHalf * 2, t, reg, "mm")
+        lv = g4.LogicalVolume(sol, mat, name, reg)
+        g4.PhysicalVolume([0, 0, 0], [0, 0, z + t / 2.0], lv, name, dcf, reg)
+        z += t
+
+# --- TPC有感領域(ドリフト領域) ------------------------------------------
+# 容器の中のガスのうち、ドリフト領域だけをTPC_LV(有感)として別に置く。
+# 形は2つの箱の和(G4UnionSolid)。zはdrift_cage_flexのローカル座標
+# (z=0がドリフトケージ天板の外側の面、+zがGEM・μ-PICの向き)。
+#  1. 本体: x,y ∈ [-164, 164], z ∈ [10.5, 310.0]
+#     下端(天板側)は側面パネル内側の配線部品(Cu、z≈10.2〜10.25)を避けて10.5。
+#     上端はGEM_0の枠(PEEK、z=310.11〜317.11)の下面の手前。
+#  2. GEMの枠の開口: x,y ∈ [-155, 155], z ∈ [310.0, 322.04]
+#     GEM_0の枠の開口の端は±155.5〜156mm(geantinoで確認、μ-PICの読み出し範囲
+#     ±153.6mmを含む)。上端はGEMの箔の上の面(Z = 5.0)。
+# EricaNextの座標(Z = 327.04 - z_local)では、TPCは Z = 5.0〜316.54 mm。
+# 天板の内側の面はZ = 317.0 mm。
 tpcXHalf, tpcYHalf = 164.0, 164.0  # mm (x,y ∈ [-164, 164])
-tpcZMin, tpcZMax = 10.5, 308.0  # mm (zMinは10→10.5に引き上げ済み、オーバーラップ回避)
+tpcZMin, tpcZMax = 10.5, 310.0  # mm
 tpcZCentre = (tpcZMin + tpcZMax) / 2.0
 tpcZFull = tpcZMax - tpcZMin
+gemGapHalf = 155.0  # mm (GEM_0の枠の開口の内側)
+gemGapZMax = 327.04 - gemZ  # mm (GEMの箔の上の面)
+gemGapZFull = gemGapZMax - tpcZMax
 
-tpcSolid = g4.solid.Box("TPC_solid", tpcXHalf * 2, tpcYHalf * 2, tpcZFull, reg, "mm")
+tpcMainSolid = g4.solid.Box("TPC_main_solid", tpcXHalf * 2, tpcYHalf * 2, tpcZFull, reg, "mm")
+tpcGemGapSolid = g4.solid.Box("TPC_gemgap_solid", gemGapHalf * 2, gemGapHalf * 2, gemGapZFull, reg, "mm")
+# 2つ目の箱の中心を、1つ目の箱の中心(ローカル原点)からの位置で渡す
+gemGapOffset = (tpcZMax + gemGapZFull / 2.0) - tpcZCentre
+tpcSolid = g4.solid.Union("TPC_solid", tpcMainSolid, tpcGemGapSolid,
+                          [[0, 0, 0], [0, 0, gemGapOffset]], reg)
 tpcLV = g4.LogicalVolume(tpcSolid, tpcGasMat, "TPC_LV", reg)
 
 # TPCの座標(0,0,tpcZCentre)は"drift_cage_flexのローカル座標系"での値。
 # drift_cage_flex単体のSTEP(v2〜v5)ではworldName自体が"drift_cage_flex"で、
 # そのままworldに平置きしているのでworld=drift_cage_flexのローカル座標系。
 # 一方SMILE3_for_G4.stepのような統合アセンブリでは、drift_cage_flexは
-# 与圧容器等と同列の1コンポーネントとして「回転+並進」付きでworld直下に
-# 配置される(実際に回転90°・並進y=150mm程度で置かれているのを確認済み)。
+# 与圧容器等と同列の1コンポーネントとして「回転+並進」付きで置かれる
+# (実際に回転90°・並進y=150mm程度で置かれているのを確認済み)。
 # ここで座標変換を手計算するのではなく、TPCを「drift_cage_flexのローカル
 # 座標系の中(=そのLogicalVolume/AssemblyVolumeの娘)」に置くことで、
 # drift_cage_flex自身が持つ配置変換をそのまま継承させ、回転・並進の計算
