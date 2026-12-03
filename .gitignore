@@ -5,10 +5,14 @@ tools/*/build/
 # Large CAD / geometry files (keep originals outside git)
 *.step
 *.gdml
+# 例外: 今使っているCAD(GDMLはここから step_to_gdml.py で作り直せる)
+!SMILE3_for_G4_v4import_test8.step
 
 # Simulation outputs and logs
 *.root
 *.log
+# 例外: 実行に必須の波形テンプレート
+!data/IwakiTemp.root
 
 # Compiled test executables placed in data/
 data/find_pos

@@ -278,8 +278,13 @@ data/                   ジオメトリ・テンプレート・結果（大き�
 
 ### git に入っていないもの
 サイズが大きいため `.gitignore` で除外している。`/home/onoda/D_ETCC` のローカルにだけある。
-- `*.step`（CAD、最大約 17 MB）、`*.gdml`（最大約 76 MB）
-- `*.root`（`IwakiTemp.root` を含む。**シミュレーションの実行に必須**）、`*.log`
+- `*.gdml`（最大約 76 MB）。今使っている `_gas3.gdml` は、git に入れてある STEP から作り直せる（下記）
+- 今使っているもの以外の `*.step`（古い版の CAD）
+- `IwakiTemp.root` 以外の `*.root`（シミュレーションの結果）、`*.log`
 - `build/` と、`data/` に置いたビルド済み実行ファイル
 
-別の環境で動かすには、少なくとも `data/SMILE3_for_G4_v4import_test8_gas3.gdml`（または元の STEP）と `data/IwakiTemp.root` を別途コピーする必要がある。
+git に入れてある大きいファイルは、`SMILE3_for_G4_v4import_test8.step`（CAD、17 MB）と `data/IwakiTemp.root`（波形テンプレート、17 MB、**実行に必須**）の 2 つ。clone した後は GDML を作ってから実行する。
+
+```bash
+cd src && python3 step_to_gdml.py ../SMILE3_for_G4_v4import_test8.step ../data/SMILE3_for_G4_v4import_test8_gas3.gdml
+```
